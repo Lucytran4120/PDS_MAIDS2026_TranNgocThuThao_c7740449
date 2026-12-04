@@ -34,13 +34,13 @@ print(iris[["sepal_length", "petal_length"]])
 
 # Task 5: Conditional Filtering
 setosa = iris[iris["species"] == "setosa"]
-print("Setosa count:", len(setosa))
+print(len(setosa))
 
 sepal_gt_5 = iris[iris["sepal_length"] > 5]
-print("Sepal length > 5 count:", len(sepal_gt_5))
+print(len(sepal_gt_5))
 
 combined = iris[(iris["species"] == "setosa") & (iris["sepal_length"] > 5)]
-print("Setosa and sepal length > 5 count:", len(combined))
+print(len(combined))
 
 
 # Task 6: Missing Data Awareness
