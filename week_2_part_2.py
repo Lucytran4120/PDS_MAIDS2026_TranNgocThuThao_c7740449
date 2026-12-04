@@ -49,10 +49,10 @@ print(len(above_mean))
 
 
 # Task 7: Reflection
-# - Why is NumPy more suitable than Python lists here?
+# Why is NumPy more suitable than Python lists here?
 # Ans: NumPy supports 2D array operations, axis-based averages, broadcasting
 # for normalisation, and boolean masking without nested loops.
 #
-# - Which task would be hardest without NumPy?
+# Which task would be hardest without NumPy?
 # Ans: Task 5 (normalisation) and Task 2/3 (axis-based averages and pass checks)
 # would require nested loops with plain Python lists.
