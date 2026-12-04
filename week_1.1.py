@@ -152,7 +152,7 @@ def calculate_total(numbers, show_result):
     if show_result:
         print("Result is:", total)
     return total
-
+#Task 5
 # What is one thing you learned about code quality today?
 # Clear names and comments make code easier to read, debug, and change.
 
