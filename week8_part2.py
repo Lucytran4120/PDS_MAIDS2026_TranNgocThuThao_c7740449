@@ -1,14 +1,5 @@
 import warnings
 warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
-
-
-
-
-
-
-
-
-
 import matplotlib.pyplot as plt
 import pandas as pd
 data = {
@@ -54,7 +45,63 @@ plt.xlabel("Hours Studied")
 plt.ylabel("Exam Score")
 plt.show()
 
-model.predict([[7.5]])
+print("Predicted score for 7.5 hours:", model.predict([[7.5]]))
+
+# Task 1 Answers:
+# Feature (X): Hours_Studied (input variable used to predict).
+# Target (y): Exam_Score (output variable being predicted).
+
+# Task 2 Answer:
+# Yes, the relationship is roughly linear: as Hours_Studied increases, Exam_Score increases steadily.
+
+# Task 3 Answer:
+# X is the feature (input), y is the target (output we want to predict).
+
+# Task 4 Answer:
+# We split into training and testing sets to train the model on one part and test how well it generalizes on unseen data.
+
+# Task 7 Answer:
+# MSE measures the average squared prediction error (lower is better).
+# R^2 measures how well the model fits the data (closer to 1 is better).
+
+# Challenge 1 - Multiple Linear Regression (Hours_Studied + Attendance)
+data_multi = {
+    "Hours_Studied": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "Attendance": [60, 65, 70, 72, 75, 80, 85, 88, 92, 95],
+    "Exam_Score": [40, 42, 50, 55, 60, 65, 70, 75, 85, 90]
+}
+df_multi = pd.DataFrame(data_multi)
+X_m = df_multi[["Hours_Studied", "Attendance"]]
+y_m = df_multi["Exam_Score"]
+
+X_m_train, X_m_test, y_m_train, y_m_test = train_test_split(
+    X_m, y_m, test_size=0.2, random_state=42
+)
+model_multi = LinearRegression()
+model_multi.fit(X_m_train, y_m_train)
+pred_multi = model_multi.predict(X_m_test)
+print("Multi-feature MSE:", mean_squared_error(y_m_test, pred_multi))
+print("Multi-feature R2:", r2_score(y_m_test, pred_multi))
+
+# Challenge 2 - Non-linear dataset
+data_bad = {
+    "Hours_Studied": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "Exam_Score": [10, 40, 80, 95, 90, 70, 50, 30, 20, 15]
+}
+df_bad = pd.DataFrame(data_bad)
+X_b = df_bad[["Hours_Studied"]]
+y_b = df_bad["Exam_Score"]
+
+X_b_train, X_b_test, y_b_train, y_b_test = train_test_split(
+    X_b, y_b, test_size=0.2, random_state=42
+)
+model_bad = LinearRegression()
+model_bad.fit(X_b_train, y_b_train)
+pred_bad = model_bad.predict(X_b_test)
+print("Non-linear MSE:", mean_squared_error(y_b_test, pred_bad))
+print("Non-linear R2:", r2_score(y_b_test, pred_bad))
+# Answer: No, the linear model does not perform well on non-linear data 
+
 
 
 
